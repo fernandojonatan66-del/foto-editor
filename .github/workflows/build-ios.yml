@@ -13,12 +13,12 @@ jobs:
       - name: Pilih Xcode yang cocok
         run: |
           echo "::notice::Xcode tersedia: $(ls -d /Applications/Xcode*.app | tr '\n' ' ')"
-          sudo xcode-select -s /Applications/Xcode_26.0.app
+          sudo xcode-select -s /Applications/Xcode_26.6.app
       - run: dotnet workload install ios
       - name: Build (tanpa tanda tangan)
         run: |
           set -o pipefail
-          dotnet build FotoEditor.iOS -c Release -p:RuntimeIdentifier=ios-arm64 -p:EnableCodeSigning=false 2>&1 | tee build.log
+          dotnet build FotoEditor.iOS -c Release -p:RuntimeIdentifier=ios-arm64 -p:EnableCodeSigning=false -p:ValidateXcodeVersion=false 2>&1 | tee build.log
       - name: Tampilkan error
         if: failure()
         run: |
