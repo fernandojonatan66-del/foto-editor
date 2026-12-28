@@ -10,10 +10,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-      - name: Pilih Xcode terbaru
+      - name: Pilih Xcode yang cocok
         run: |
           echo "::notice::Xcode tersedia: $(ls -d /Applications/Xcode*.app | tr '\n' ' ')"
-          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          sudo xcode-select -s /Applications/Xcode_26.0.app
       - run: dotnet workload install ios
       - name: Build (tanpa tanda tangan)
         run: |
@@ -25,7 +25,7 @@ jobs:
       - name: Bungkus jadi IPA
         run: |
           mkdir Payload
-          cp -R FotoEditor.iOS/bin/Release/net10.0-ios/ios-arm64/*.app Payload/
+          cp -R FotoEditor.iOS/bin/Release/net10.0-ios*/ios-arm64/*.app Payload/
           zip -qr ImageAdjuster-unsigned.ipa Payload
       - uses: actions/upload-artifact@v4
         with:
