@@ -10,6 +10,10 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
+      - name: Pilih Xcode terbaru
+        run: |
+          echo "::notice::Xcode tersedia: $(ls -d /Applications/Xcode*.app | tr '\n' ' ')"
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
       - run: dotnet workload install ios
       - name: Build (tanpa tanda tangan)
         run: |
