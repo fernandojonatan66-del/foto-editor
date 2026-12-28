@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key><string>Image Adjuster</string>
+  <key>LSRequiresIPhoneOS</key><true/>
+  <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+  <key>UILaunchScreen</key><dict/>
+  <key>UISupportedInterfaceOrientations</key><array><string>UIInterfaceOrientationPortrait</string></array>
+  <key>UIRequiresFullScreen</key><true/>
+  <key>NSPhotoLibraryUsageDescription</key><string>Untuk menampilkan foto yang akan diedit.</string>
+  <key>NSPhotoLibraryAddUsageDescription</key><string>Untuk menyimpan hasil edit.</string>
+</dict>
+</plist>

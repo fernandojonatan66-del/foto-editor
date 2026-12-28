@@ -1,0 +1,30 @@
+name: Build iOS
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet workload install ios
+      - name: Build (tanpa tanda tangan)
+        run: |
+          set -o pipefail
+          dotnet build FotoEditor.iOS -c Release -p:RuntimeIdentifier=ios-arm64 -p:EnableCodeSigning=false 2>&1 | tee build.log
+      - name: Tampilkan error
+        if: failure()
+        run: grep -E "error" build.log | sort -u | head -9 | while read -r l; do echo "::error::$l"; done
+      - name: Bungkus jadi IPA
+        run: |
+          mkdir Payload
+          cp -R FotoEditor.iOS/bin/Release/net10.0-ios/ios-arm64/*.app Payload/
+          zip -qr ImageAdjuster-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ImageAdjuster-ipa
+          path: ImageAdjuster-unsigned.ipa
+          if-no-files-found: error
