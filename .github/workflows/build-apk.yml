@@ -1,0 +1,23 @@
+name: Build APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - uses: actions/setup-java@v4
+        with:
+          distribution: microsoft
+          java-version: 17
+      - run: dotnet workload install android
+      - run: dotnet publish FotoEditor.Mobile -c Release -o out -p:AcceptAndroidSDKLicenses=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ImageAdjuster-apk
+          path: out/*-Signed.apk
+          if-no-files-found: error
